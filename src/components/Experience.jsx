@@ -3,8 +3,37 @@ import { Calendar, MapPin, Briefcase, GraduationCap } from 'lucide-react'
 
 const Experience = () => {
   const experiences = [
+    {
+id:1,
+type:'work',
+title:'Software Trainer',
+company:'Apollo Computer Education',
+location:'Chennai, India',
+period:'2024 - 2025',
+
+description:
+'Delivered classroom and practical training in programming, full stack development and office tools. Trained students in C, C++, Java, Spring Boot, Python, Django, HTML, CSS, JavaScript, React, Node.js, MS SQL Server and Microsoft Office tools while supporting hands-on project guidance.',
+
+skills:[
+'C',
+'C++',
+'Java',
+'Spring Boot',
+'Python',
+'Django',
+'HTML',
+'CSS',
+'JavaScript',
+'React',
+'Node.js',
+'MS SQL Server',
+'MS Word',
+'PowerPoint',
+'Excel'
+]
+},
    {
-  id: 1,
+  id: 2,
   type: 'work',
   title: 'Junior Software Engineer',
   company: 'Eagle-Tech IT Solutions',
@@ -14,17 +43,17 @@ const Experience = () => {
   skills: ['Java', 'Spring Boot', 'Hibernate', 'React', 'REST API', 'MongoDB', 'MySQL', 'Microservices', 'Docker', 'AWS']
 },
     {
-  id: 2,
+  id: 3,
   type: 'education',
   title: 'Full Stack Developer Course',
   company: 'Eagle-Tech IT Solutions',
   location: 'Chennai, India',
-  period: '2022 - 2023',
+  period: '2021 - 2022',
   description: 'Completed an intensive full-stack development training program focusing on modern web technologies. Gained hands-on experience in building responsive frontend applications and developing robust backend systems using Java and Spring Boot. Worked on real-time projects to strengthen practical knowledge and problem-solving skills.',
   skills: ['HTML', 'CSS', 'JavaScript', 'React', 'Java', 'Hibernate', 'Spring', 'Spring Boot']
 },
     {
-  id: 3,
+  id: 4,
   type: 'education',
   title: 'MBA - Systems Management',
   company: 'University of Madras',
@@ -34,7 +63,7 @@ const Experience = () => {
   skills: ['Systems Management', 'Project Management', 'Business Analysis', 'Leadership', 'Communication']
 },
 {
-  id: 4,
+  id: 5,
   type: 'education',
   title: 'B.Sc. Electronics and Communication Science',
   company: 'Justice Basheer Ahmed Sayeed College for Women',
