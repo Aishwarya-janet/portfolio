@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { Download } from 'lucide-react'
-
+import profileImg from '../assets/myphoto.jpg.png'
 const About = () => {
 
   const skills = [
@@ -48,11 +48,11 @@ const About = () => {
             <div className="relative">
               <div className="w-80 h-80 mx-auto relative">
                 <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full blur-3xl opacity-20"></div>
-                <img
-                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face"
-                  alt="Profile"
-                  className="relative z-10 w-full h-full object-cover rounded-full border-4 border-white dark:border-gray-700 shadow-xl"
-                />
+               <img
+src={profileImg}
+alt="Aishwarya"
+className="relative z-10 w-full h-full object-cover rounded-full border-4 border-white dark:border-gray-700 shadow-xl"
+/>
               </div>
             </div>
           </motion.div>
