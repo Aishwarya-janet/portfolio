@@ -1,34 +1,33 @@
-import { motion } from 'framer-motion'
-import { Mail, Phone, MapPin, Send, Github, Linkedin } from 'lucide-react'
-import { useState } from 'react'
+import { motion } from "framer-motion";
+import { Mail, Phone, MapPin, Send, Github, Linkedin } from "lucide-react";
+import { useState } from "react";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: ''
-  })
-  const [isSubmitting, setIsSubmitting] = useState(false)
+    name: "",
+    email: "",
+    subject: "",
+    message: ""
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value
-    })
-  }
+    });
+  };
 
   const handleSubmit = async (e) => {
-    e.preventDefault()
-    setIsSubmitting(true)
-    
-    // Simulate form submission
+    e.preventDefault();
+    setIsSubmitting(true);
+
     setTimeout(() => {
-      alert('Thank you for your message! I\'ll get back to you soon.')
-      setFormData({ name: '', email: '', subject: '', message: '' })
-      setIsSubmitting(false)
-    }, 1000)
-  }
+      alert("Thank you for your message! I'll get back to you soon.");
+      setFormData({ name: "", email: "", subject: "", message: "" });
+      setIsSubmitting(false);
+    }, 1000);
+  };
 
   return (
     <section id="contact" className="py-20 bg-white dark:bg-gray-900">
@@ -45,12 +44,12 @@ const Contact = () => {
           </h2>
           <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mx-auto"></div>
           <p className="mt-4 text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            I'm always open to discussing new opportunities, interesting projects, or just having a chat about technology.
+            Seeking Junior Java Developer or Java Full Stack Developer opportunities,
+            collaborations, or technical discussions.
           </p>
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-12">
-          {/* Contact Form */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -88,7 +87,7 @@ const Contact = () => {
                   />
                 </div>
               </div>
-              
+
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                   Subject
@@ -100,10 +99,10 @@ const Contact = () => {
                   onChange={handleChange}
                   required
                   className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
-                  placeholder="Project Discussion"
+                  placeholder="Role / Project Discussion"
                 />
               </div>
-              
+
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                   Message
@@ -115,10 +114,10 @@ const Contact = () => {
                   required
                   rows="6"
                   className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors resize-none"
-                  placeholder="Tell me about your project or just say hello!"
+                  placeholder="Tell me about the opportunity or project..."
                 />
               </div>
-              
+
               <motion.button
                 type="submit"
                 disabled={isSubmitting}
@@ -127,12 +126,11 @@ const Contact = () => {
                 whileTap={{ scale: 0.98 }}
               >
                 <Send size={20} />
-                <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
+                <span>{isSubmitting ? "Sending..." : "Send Message"}</span>
               </motion.button>
             </form>
           </motion.div>
 
-          {/* Contact Information */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -144,9 +142,9 @@ const Contact = () => {
               <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
                 Contact Information
               </h3>
-              
+
               <div className="space-y-4">
-                <motion.div 
+                <motion.div
                   className="flex items-center space-x-4 p-4 rounded-lg bg-gray-50 dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
                   whileHover={{ scale: 1.02 }}
                 >
@@ -155,11 +153,13 @@ const Contact = () => {
                   </div>
                   <div>
                     <p className="text-gray-600 dark:text-gray-300 text-sm">Email</p>
-                    <p className="text-gray-900 dark:text-white font-semibold">aish7355@gmail.com</p>
+                    <p className="text-gray-900 dark:text-white font-semibold">
+                      aish7355@gmail.com
+                    </p>
                   </div>
                 </motion.div>
-                
-                <motion.div 
+
+                <motion.div
                   className="flex items-center space-x-4 p-4 rounded-lg bg-gray-50 dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
                   whileHover={{ scale: 1.02 }}
                 >
@@ -168,11 +168,13 @@ const Contact = () => {
                   </div>
                   <div>
                     <p className="text-gray-600 dark:text-gray-300 text-sm">Phone</p>
-                    <p className="text-gray-900 dark:text-white font-semibold">+91 7550227355</p>
+                    <p className="text-gray-900 dark:text-white font-semibold">
+                      +91 7550227355
+                    </p>
                   </div>
                 </motion.div>
-                
-                <motion.div 
+
+                <motion.div
                   className="flex items-center space-x-4 p-4 rounded-lg bg-gray-50 dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
                   whileHover={{ scale: 1.02 }}
                 >
@@ -181,13 +183,14 @@ const Contact = () => {
                   </div>
                   <div>
                     <p className="text-gray-600 dark:text-gray-300 text-sm">Location</p>
-                    <p className="text-gray-900 dark:text-white font-semibold">Chennai, India</p>
+                    <p className="text-gray-900 dark:text-white font-semibold">
+                      Chennai, India
+                    </p>
                   </div>
                 </motion.div>
               </div>
             </div>
 
-            {/* Social Links */}
             <div>
               <h4 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
                 Connect With Me
@@ -224,20 +227,20 @@ const Contact = () => {
               </div>
             </div>
 
-            {/* Additional Info */}
             <div className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-lg p-6">
               <h4 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
-                Let's Build Something Amazing Together!
+                Open to Full-Stack Opportunities
               </h4>
               <p className="text-gray-600 dark:text-gray-300">
-                Whether you have a project in mind, need technical consultation, or just want to connect with a fellow developer, I'm here to help. Let's turn your ideas into reality!
+                Available for Junior Java Developer and Java Full Stack Developer roles
+                in Chennai or remote.
               </p>
             </div>
           </motion.div>
         </div>
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default Contact
+export default Contact;

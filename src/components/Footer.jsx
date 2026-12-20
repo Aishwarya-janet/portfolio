@@ -1,18 +1,17 @@
-import { motion } from 'framer-motion'
-import { Heart, ArrowUp, Github, Linkedin, Mail } from 'lucide-react'
+import { motion } from "framer-motion";
+import { Heart, ArrowUp, Github, Linkedin, Mail } from "lucide-react";
 
 const Footer = () => {
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
-  const currentYear = new Date().getFullYear()
+  const currentYear = new Date().getFullYear();
 
   return (
     <footer className="bg-gray-900 dark:bg-black text-white">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid md:grid-cols-4 gap-8">
-          {/* Brand Section */}
           <div className="md:col-span-2">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -24,9 +23,9 @@ const Footer = () => {
                 Aishwarya I
               </h3>
               <p className="text-gray-300 mb-6 leading-relaxed">
-               Full-stack developer passionate about building scalable and high-performance web applications. 
-               Specializing in Java, Spring Boot, and React, with expertise in developing secure RESTful APIs 
-               and modern web solutions that solve real-world problems.
+                Aspiring Java Full Stack Developer building backend APIs and responsive web
+                applications with Java, Spring Boot, Spring Security (JWT), React.js, and
+                MySQL.
               </p>
               <div className="flex space-x-4">
                 <motion.a
@@ -61,7 +60,6 @@ const Footer = () => {
             </motion.div>
           </div>
 
-          {/* Quick Links */}
           <div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -71,12 +69,12 @@ const Footer = () => {
             >
               <h4 className="text-lg font-semibold mb-4">Quick Links</h4>
               <ul className="space-y-2">
-                {['Home', 'About', 'Projects', 'Experience', 'Contact'].map((item) => (
+                {["Home", "About", "Projects", "Experience", "Contact"].map((item) => (
                   <li key={item}>
                     <button
                       onClick={() => {
-                        const element = document.getElementById(item.toLowerCase())
-                        element?.scrollIntoView({ behavior: 'smooth' })
+                        const element = document.getElementById(item.toLowerCase());
+                        element?.scrollIntoView({ behavior: "smooth" });
                       }}
                       className="text-gray-400 hover:text-white transition-colors"
                     >
@@ -88,7 +86,6 @@ const Footer = () => {
             </motion.div>
           </div>
 
-          {/* Technologies */}
           <div>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -98,7 +95,18 @@ const Footer = () => {
             >
               <h4 className="text-lg font-semibold mb-4">Technologies</h4>
               <ul className="space-y-2">
-                {['Java', 'Spring Boot', 'Hibernate', 'React', 'REST API', 'MongoDB', 'MySQL', 'Microservices', 'Docker', 'AWS', 'Git'].map((tech) => (
+                {[
+                  "Java",
+                  "Spring Boot",
+                  "Hibernate / JPA",
+                  "React.js",
+                  "REST APIs",
+                  "MySQL",
+                  "Bootstrap",
+                  "Tailwind CSS",
+                  "AWS",
+                  "Git"
+                ].map((tech) => (
                   <li key={tech}>
                     <span className="text-gray-400">{tech}</span>
                   </li>
@@ -108,7 +116,6 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Bottom Section */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -121,7 +128,7 @@ const Footer = () => {
             <Heart size={16} className="text-red-500 fill-current" />
             <span>by Aishwarya I</span>
           </div>
-          
+
           <motion.button
             onClick={scrollToTop}
             className="bg-gradient-to-r from-blue-600 to-purple-600 text-white p-3 rounded-full hover:shadow-lg transition-all duration-300"
@@ -133,7 +140,7 @@ const Footer = () => {
         </motion.div>
       </div>
     </footer>
-  )
-}
+  );
+};
 
-export default Footer
+export default Footer;

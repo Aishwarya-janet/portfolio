@@ -2,10 +2,9 @@ import { motion } from "framer-motion";
 import { ChevronDown, Github, Mail } from "lucide-react";
 
 const Hero = () => {
-
-  const scrollToAbout = () => {
-    document.getElementById("about")?.scrollIntoView({
-      behavior:"smooth"
+  const scrollToSection = (id) => {
+    document.getElementById(id)?.scrollIntoView({
+      behavior: "smooth"
     });
   };
 
@@ -21,40 +20,37 @@ const Hero = () => {
       dark:from-gray-900 dark:via-gray-800 dark:to-black
       "
     >
-
       {/* Background glow */}
       <div className="absolute w-96 h-96 bg-blue-500/20 blur-3xl rounded-full -top-20 -left-20"></div>
       <div className="absolute w-96 h-96 bg-purple-500/20 blur-3xl rounded-full bottom-0 right-0"></div>
 
       <div className="max-w-5xl mx-auto px-6 text-center z-10">
-
         <motion.div
-          initial={{opacity:0,y:40}}
-          animate={{opacity:1,y:0}}
-          transition={{duration:0.8}}
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
         >
-
           {/* Badge */}
           <motion.div
-            initial={{opacity:0}}
-            animate={{opacity:1}}
-            transition={{delay:.2}}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.2 }}
             className="
             inline-block
             px-5 py-2
             rounded-full
-            bg-white shadow-md
-            text-indigo-600 font-medium
+            bg-white dark:bg-gray-800 shadow-md
+            text-indigo-600 dark:text-indigo-300 font-medium
             mb-6
             "
           >
-            Available for Freelance Projects 🚀
+            Seeking Junior Java / Full Stack Roles
           </motion.div>
 
           <motion.h1
-            initial={{opacity:0,y:20}}
-            animate={{opacity:1,y:0}}
-            transition={{delay:.3}}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3 }}
             className="
             text-5xl md:text-7xl
             font-extrabold
@@ -70,9 +66,9 @@ const Hero = () => {
           </motion.h1>
 
           <motion.h2
-            initial={{opacity:0,y:20}}
-            animate={{opacity:1,y:0}}
-            transition={{delay:.5}}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5 }}
             className="
             text-2xl md:text-3xl
             font-semibold
@@ -84,9 +80,9 @@ const Hero = () => {
           </motion.h2>
 
           <motion.p
-            initial={{opacity:0,y:20}}
-            animate={{opacity:1,y:0}}
-            transition={{delay:.7}}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.7 }}
             className="
             text-lg md:text-xl
             text-gray-600 dark:text-gray-400
@@ -95,19 +91,18 @@ const Hero = () => {
             mb-10
             "
           >
-            I build secure and scalable web applications using
-            Spring Boot, React, REST APIs and MySQL.
-            Focused on backend-heavy freelance solutions,
-            business dashboards and custom client projects.
+            Aspiring Java Full Stack Developer with hands-on experience building
+            and deploying web applications using Java, Spring Boot, Spring
+            Security (JWT), React.js, and MySQL.
           </motion.p>
 
           {/* Buttons */}
           <div className="flex flex-wrap gap-4 justify-center">
-
             <motion.button
-              onClick={scrollToAbout}
-              whileHover={{scale:1.05}}
-              whileTap={{scale:.95}}
+              type="button"
+              onClick={() => scrollToSection("about")}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
               className="
               bg-gradient-to-r
               from-blue-600 to-purple-600
@@ -128,51 +123,55 @@ const Hero = () => {
               className="
               px-8 py-4
               rounded-full
-              border
+              border border-gray-300 dark:border-gray-600
+              text-gray-800 dark:text-gray-200
               font-semibold
               flex items-center gap-2
               hover:shadow-lg
               "
             >
-              <Github size={18}/>
+              <Github size={18} />
               GitHub
             </a>
 
-            <a
-              href="mailto:aish7355@gmail.com"
+            <motion.button
+              type="button"
+              onClick={() => scrollToSection("contact")}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
               className="
               px-8 py-4
               rounded-full
-              border
+              border border-gray-300 dark:border-gray-600
+              text-gray-800 dark:text-gray-200
               font-semibold
               flex items-center gap-2
               hover:shadow-lg
               "
             >
-              <Mail size={18}/>
-              Hire Me
-            </a>
-
+              <Mail size={18} />
+              Contact Me
+            </motion.button>
           </div>
-
         </motion.div>
-
       </div>
 
       <motion.button
-        onClick={scrollToAbout}
-        initial={{opacity:0}}
-        animate={{opacity:1}}
-        transition={{delay:1.2}}
+        type="button"
+        onClick={() => scrollToSection("about")}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.2 }}
+        aria-label="Scroll to About section"
         className="
         absolute bottom-8
         left-1/2 -translate-x-1/2
+        text-gray-700 dark:text-gray-300
         animate-bounce
         "
       >
-        <ChevronDown size={34}/>
+        <ChevronDown size={34} />
       </motion.button>
-
     </section>
   );
 };
