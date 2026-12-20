@@ -27,23 +27,6 @@ const Projects = () => {
       demo: "https://bank-frontend-emn5.onrender.com",
       image:
         "https://images.unsplash.com/photo-1556740749-887f6717d7e4?w=900"
-    },
-    {
-      id: 2,
-      title: "Measuring Distance Using Ultrasonic Sensor with NodeMCU ESP8266",
-      subtitle: "Academic Project · Jan 2020 – Apr 2020",
-      description:
-        "Developed an IoT prototype distance measurement system using an HC-SR04 ultrasonic sensor and NodeMCU ESP8266 with real-time monitoring on a mobile interface via HC-05 Bluetooth, serial monitor output, and LED proximity indicators.",
-      techStack: [
-        "NodeMCU ESP8266",
-        "HC-SR04 Ultrasonic Sensor",
-        "HC-05 Bluetooth Module"
-      ],
-      frontendRepo: null,
-      backendRepo: null,
-      demo: null,
-      image:
-        "https://images.unsplash.com/photo-1518770660439-4636190af475?w=900"
     }
   ];
 
@@ -58,12 +41,12 @@ const Projects = () => {
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
-            Projects
+            Featured Project
           </h2>
           <div className="w-24 h-1 mx-auto bg-gradient-to-r from-blue-600 to-purple-600"></div>
           <p className="mt-5 text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            Full-stack banking deployment and embedded IoT prototype work from my
-            resume.
+            Full-stack banking web application built with Spring Boot, React.js,
+            and MySQL, deployed on Render.
           </p>
         </motion.div>
 
@@ -121,7 +104,7 @@ const Projects = () => {
                   ))}
                 </div>
 
-                {(project.demo || project.frontendRepo) && (
+                {(project.demo || project.frontendRepo || project.backendRepo) && (
                   <div className="flex flex-wrap gap-6 text-base font-medium text-gray-800 dark:text-gray-200">
                     {project.frontendRepo && (
                       <a
